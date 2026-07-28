@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employer Dashboard | PlaceNet Consultants</title>
+  <link rel="stylesheet" href="placenet_style.css">
+  <style>
+    /* extra colors for dash stat icons */
+    .blue-icon   { background:#eff6ff; color:#2563eb; }
+    .green-icon  { background:#f0fdf4; color:#16a34a; }
+    .red-icon    { background:#fff1f2; color:#dc2626; }
+    .yellow-icon { background:#fefce8; color:#d97706; }
+  </style>
+</head>
+<body class="dash-body">
+<div class="page-overlay" id="pageOverlay"></div>
+
+<!-- ── NAVBAR ── -->
+<nav class="navbar scrolled" id="navbar">
+  <div class="container">
+    <a href="index.html" class="nav-logo">
+      <img src="logo.png" alt="PlaceNet" onerror="this.style.display='none'">
+      <div class="nav-logo-text">Place<span>Net</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="jobs.html">Open Roles</a></li>
+      <li><a href="dashboard.html" class="active">Employers</a></li>
+      <li><a href="about.html">Company</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button onclick="fetchCandidates()" class="btn btn-primary btn-sm">↻ Refresh Data</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ── DASHBOARD ── -->
+<div class="dash-wrapper">
+
+  <!-- Header -->
+  <div class="dash-header">
+    <div>
+      <h1>Employer <span>Dashboard</span></h1>
+      <p>Monitor candidate profiles, sourcing funnel, and recruitment pipeline.</p>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <a href="placement_agencies_chennai.html" class="btn btn-outline btn-sm">🏙️ Hire in Chennai</a>
+      <a href="index.html#contact" class="btn btn-primary btn-sm">+ Post Requirement</a>
+    </div>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="dash-stats-grid">
+    <div class="dash-stat-card">
+      <div class="dash-stat-icon blue-icon">🗄️</div>
+      <div class="dash-stat-info">
+        <h3 id="statTotal">25,000+</h3>
+        <p>Total Candidate DB</p>
+      </div>
+    </div>
+    <div class="dash-stat-card">
+      <div class="dash-stat-icon green-icon">✅</div>
+      <div class="dash-stat-info">
+        <h3>98.4%</h3>
+        <p>BGV Clear Rate</p>
+      </div>
+    </div>
+    <div class="dash-stat-card">
+      <div class="dash-stat-icon red-icon">⚡</div>
+      <div class="dash-stat-info">
+        <h3>48 Hrs</h3>
+        <p>Average TAT</p>
+      </div>
+    </div>
+    <div class="dash-stat-card">
+      <div class="dash-stat-icon yellow-icon">🔴</div>
+      <div class="dash-stat-info">
+        <h3 id="dbStatus" style="font-size:16px;letter-spacing:0;">Checking…</h3>
+        <p>Database Status</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table Card -->
+  <div class="dash-card">
+    <div class="dash-card-head">
+      <h2>Candidate Sourcing Funnel</h2>
+      <div class="dash-controls">
+        <input type="text" class="search-input" id="searchInput" placeholder="🔍 Search name, role, skills…">
+        <button class="btn-refresh" onclick="fetchCandidates()">↻ Refresh</button>
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table class="dash-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Full Name</th>
+            <th>Target Role</th>
+            <th>Experience</th>
+            <th>Status</th>
+            <th>Registered</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+          <tr>
+            <td colspan="7" style="text-align:center;padding:48px;color:var(--text-muted);">
+              Loading candidates from database…
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div><!-- end dash-wrapper -->
+
+<!-- ── CANDIDATE PROFILE MODAL ── -->
+<div class="modal" id="profileModal">
+  <div class="modal-box">
+    <div class="modal-box-head">
+      <div class="modal-avatar" id="mAvatar">J</div>
+      <div>
+        <h2 id="mName">Candidate Name</h2>
+        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+          <span id="mRoleBadge" class="badge badge-interviewing">Role</span>
+          <span id="mStatusBadge" class="badge badge-pending">Pending</span>
+        </div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-info-grid">
+        <div class="modal-info-block">
+          <label>Email Address</label>
+          <p id="mEmail">—</p>
+        </div>
+        <div class="modal-info-block">
+          <label>Phone Number</label>
+          <p id="mPhone">—</p>
+        </div>
+        <div class="modal-info-block">
+          <label>Experience</label>
+          <p id="mExp">—</p>
+        </div>
+        <div class="modal-info-block">
+          <label>Registered On</label>
+          <p id="mDate">—</p>
+        </div>
+      </div>
+      <div>
+        <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--text-muted);">Skills & Competencies</label>
+        <div class="skills-tags" id="mSkills"></div>
+      </div>
+    </div>
+    <div class="modal-box-foot">
+      <button class="btn btn-primary" style="flex:1;" onclick="alert('Downloading profile PDF…')">📥 Download Profile</button>
+      <button class="btn btn-outline" style="flex:1;" onclick="alert('Interview invitation sent!')">📅 Schedule Interview</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let allCandidates = [];
+
+// Page transition
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const ov = document.getElementById('pageOverlay');
+    if (ov) ov.classList.add('loaded');
+  }, 100);
+});
+
+// Navbar
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 10);
+});
+
+// Fetch from PHP or fallback to localStorage
+async function fetchCandidates() {
+  const tbody  = document.getElementById('tableBody');
+  const dbStat = document.getElementById('dbStatus');
+  const total  = document.getElementById('statTotal');
+
+  tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:48px;color:var(--text-muted);">
+    <span class="spinner" style="border-top-color:var(--primary);border-color:var(--border);"></span>
+    &nbsp;Fetching candidates…</td></tr>`;
+
+  // Try server
+  try {
+    const res = await fetch('fetch_users.php', { signal: AbortSignal.timeout(3000) });
+    const txt = await res.text();
+    const data = JSON.parse(txt);
+    if (data.status === 'success' && Array.isArray(data.data)) {
+      allCandidates = data.data;
+      dbStat.textContent  = data.mode === 'mysql' ? '🟢 MySQL Live' : '🟡 JSON Storage';
+      dbStat.style.color  = data.mode === 'mysql' ? '#16a34a' : '#d97706';
+      renderTable(allCandidates);
+      total.textContent   = (25000 + allCandidates.length).toLocaleString() + '+';
+      return;
+    }
+  } catch (_) {}
+
+  // Fallback: localStorage
+  const stored = JSON.parse(localStorage.getItem('placenet_candidates') || '[]');
+  allCandidates = stored;
+  dbStat.textContent = stored.length ? '🟡 Local Storage' : '🔴 No Data';
+  dbStat.style.color = stored.length ? '#d97706' : '#dc2626';
+  total.textContent  = (25000 + stored.length).toLocaleString() + '+';
+  renderTable(stored);
+}
+
+function badge(status) {
+  const s = (status || 'Pending').toLowerCase();
+  if (s === 'hired')       return 'badge-hired';
+  if (s === 'shortlisted') return 'badge-shortlisted';
+  if (s === 'interviewing') return 'badge-interviewing';
+  if (s === 'rejected')    return 'badge-rejected';
+  return 'badge-pending';
+}
+
+function renderTable(data) {
+  const tbody = document.getElementById('tableBody');
+  if (!data.length) {
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:48px;color:var(--text-muted);">
+      No candidates found. <a href="index.html#contact" style="color:var(--primary);font-weight:600;">Register first →</a></td></tr>`;
+    return;
+  }
+  tbody.innerHTML = data.map((c, i) => {
+    const date = new Date(c.reg_date || Date.now()).toLocaleDateString('en-IN');
+    const st   = c.application_status || 'Pending';
+    return `<tr onclick="openModal(${i})" style="cursor:pointer;">
+      <td style="color:var(--text-muted);font-size:13px;">${i+1}</td>
+      <td><strong>${esc(c.fullname)}</strong></td>
+      <td>${esc(c.target_role || '—')}</td>
+      <td>${esc(c.experience || '—')}</td>
+      <td><span class="badge ${badge(st)}">${st}</span></td>
+      <td style="color:var(--text-muted);font-size:13px;">${date}</td>
+      <td><button class="btn-table-action" onclick="event.stopPropagation();openModal(${i})">View Profile</button></td>
+    </tr>`;
+  }).join('');
+}
+
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function openModal(i) {
+  const c = allCandidates[i];
+  if (!c) return;
+  document.getElementById('mAvatar').textContent    = c.fullname.charAt(0).toUpperCase();
+  document.getElementById('mName').textContent      = c.fullname;
+  document.getElementById('mEmail').textContent     = c.email || '—';
+  document.getElementById('mPhone').textContent     = c.phone || '—';
+  document.getElementById('mExp').textContent       = c.experience || '—';
+  document.getElementById('mDate').textContent      = new Date(c.reg_date || Date.now()).toLocaleDateString('en-IN', {day:'2-digit',month:'short',year:'numeric'});
+  document.getElementById('mRoleBadge').textContent = c.target_role || 'Not specified';
+  const sb = document.getElementById('mStatusBadge');
+  const st = c.application_status || 'Pending';
+  sb.textContent  = st;
+  sb.className    = `badge ${badge(st)}`;
+  const skillsEl = document.getElementById('mSkills');
+  skillsEl.innerHTML = '';
+  (c.skills || '').split(',').forEach(s => {
+    s = s.trim();
+    if (s) { const sp = document.createElement('span'); sp.textContent = s; skillsEl.appendChild(sp); }
+  });
+  if (!skillsEl.children.length) { const sp = document.createElement('span'); sp.textContent = 'No skills listed'; skillsEl.appendChild(sp); }
+  document.getElementById('profileModal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('profileModal').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+// Close modal on backdrop click
+document.getElementById('profileModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// Search
+document.getElementById('searchInput').addEventListener('input', function() {
+  const q = this.value.toLowerCase().trim();
+  renderTable(q ? allCandidates.filter(c =>
+    (c.fullname||'').toLowerCase().includes(q) ||
+    (c.target_role||'').toLowerCase().includes(q) ||
+    (c.skills||'').toLowerCase().includes(q)
+  ) : allCandidates);
+});
+
+document.addEventListener('DOMContentLoaded', fetchCandidates);
+</script>
+</body>
+</html>

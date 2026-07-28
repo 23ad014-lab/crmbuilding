@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PR & Immigration Services | Placenet Consultants</title>
+  <link rel="stylesheet" href="placenet_style.css">
+  <style>
+    .service-hero {
+      padding: 150px 0 80px;
+      background: var(--bg-alt);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -20%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(91,191,207,0.1) 0%, rgba(255,255,255,0) 70%);
+      border-radius: 50%;
+      z-index: 0;
+    }
+    .service-content {
+      padding: 80px 0;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .service-content h2 {
+      font-size: 32px;
+      color: var(--text-dark);
+      margin-bottom: 24px;
+    }
+    .service-content p {
+      font-size: 18px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      line-height: 1.8;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+      margin-top: 48px;
+    }
+    .feature-card {
+      background: var(--white);
+      padding: 32px;
+      border-radius: 12px;
+      border: 1px solid rgba(0,0,0,0.05);
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary);
+    }
+    .feature-icon {
+      font-size: 32px;
+      margin-bottom: 16px;
+      color: var(--primary);
+    }
+    .feature-card h3 {
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+    .feature-card p {
+      font-size: 15px;
+      margin-bottom: 0;
+    }
+    .countries-list {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 32px;
+    }
+    .country-badge {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <a href="index.html" class="nav-logo">
+      <img src="logo.png" alt="Placenet Logo" onerror="this.src='https://via.placeholder.com/150x50?text=Placenet+Logo'">
+      <div class="nav-logo-text">Place<span>Net</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#services" class="active">Services</a></li>
+      <li><a href="jobs.html">Open Roles</a></li>
+      <li><a href="dashboard.html">Employers</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="tel:+919600377697" class="btn-outline">Call Us</a>
+      <a href="index.html#contact" class="btn-primary">Free Consultation</a>
+    </div>
+  </div>
+</nav>
+
+<!-- SERVICE HERO -->
+<section class="service-hero">
+  <div class="container" style="position: relative; z-index: 1;">
+    <h1 style="font-size: 48px; letter-spacing: -1px;">PR & Immigration Services</h1>
+    <p style="color: var(--text-muted); font-size: 18px; margin-top: 16px;">Your trusted gateway to global opportunities and permanent residency.</p>
+  </div>
+</section>
+
+<!-- SERVICE CONTENT -->
+<section class="service-content">
+  <div class="container">
+    <h2>Navigating Your Path to a Global Future</h2>
+    <p>
+      At PlaceNet Consultants, we understand that moving to a new country is a life-changing decision. Our PR and Immigration experts provide end-to-end assistance for professionals, students, and families looking to migrate to top destinations worldwide.
+    </p>
+    <p>
+      With over 20+ years of experience, we simplify complex visa procedures, ensure documentation compliance, and maximize your chances of a successful application. We specialize in Skilled Migration, Permanent Residency (PR), and Corporate Immigration.
+    </p>
+
+    <div class="countries-list">
+      <span class="country-badge">🇨🇦 Canada</span>
+      <span class="country-badge">🇦🇺 Australia</span>
+      <span class="country-badge">🇬🇧 United Kingdom</span>
+      <span class="country-badge">🇺🇸 USA</span>
+      <span class="country-badge">🇩🇪 Germany</span>
+      <span class="country-badge">🇳🇿 New Zealand</span>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📑</div>
+        <h3>Profile Assessment</h3>
+        <p>Comprehensive evaluation of your education, age, and work experience to determine your eligibility for various PR programs (e.g., Express Entry, Subclass 189).</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <h3>Visa Documentation</h3>
+        <p>Flawless preparation of necessary documents, ensuring zero errors to prevent delays or rejections from the immigration authorities.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">✈️</div>
+        <h3>Post-Landing Support</h3>
+        <p>Assistance doesn't end with a visa. We provide guidance on accommodation, job search, and settling down in your new destination.</p>
+      </div>
+    </div>
+    
+    <div style="text-align: center; margin-top: 64px;">
+      <a href="index.html#contact" class="btn-primary" style="padding: 16px 32px; font-size: 18px;">Start Your Immigration Journey Today</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <img src="logo.png" alt="Placenet Logo" onerror="this.src='https://via.placeholder.com/150x50?text=Placenet+Logo'" style="height:40px;">
+          <div class="nav-logo-text" style="color:white;">Place<span style="color:var(--primary)">Net</span></div>
+        </div>
+        <p>Placenet Consultants Pvt. Ltd. HR & Recruitment since 2005. Chennai, India.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="pr_immigration.html">PR & Immigration</a>
+        <a href="jobs.html">Global Placements</a>
+        <a href="index.html#services">Executive Search</a>
+        <a href="#">Visa Consulting</a>
+      </div>
+      <div class="footer-col">
+        <h4>Employers</h4>
+        <a href="dashboard.html">Talent Dashboard</a>
+        <a href="placement_agencies_chennai.html">Hire Talent in Chennai</a>
+        <a href="#">Submit a Vacancy</a>
+        <a href="#">Pricing</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="about.html">About Us</a>
+        <a href="#">Careers</a>
+        <a href="#">Contact</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Placenet Consultants. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Sticky navbar shadow
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+[
+    {
+        "fullname": "jagathesh cc",
+        "email": "jagathesh0004@gmail.com",
+        "phone": "1234512345",
+        "education": "highschool",
+        "score": "75",
+        "country": "usa",
+        "course": "ai",
+        "id": "user_6a586cd1ba01b",
+        "registered_at": "2026-07-16 07:32:01"
+    },
+    {
+        "id": 2,
+        "fullname": "Test Candidate",
+        "email": "testcand@zoho.com",
+        "phone": "9876543210",
+        "experience": "Senior (5-10 Yrs)",
+        "skills": "PHP, JavaScript, CSS",
+        "target_role": "Software Engineer",
+        "application_status": "Pending",
+        "reg_date": "2026-07-20 06:11:19"
+    }
+]

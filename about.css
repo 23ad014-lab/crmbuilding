@@ -1,0 +1,209 @@
+/* ====== ABOUT PAGE SPECIFIC STYLES ====== */
+
+/* Mission & Vision */
+.mv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: -60px; /* Pull up into hero slightly */
+    position: relative;
+    z-index: 10;
+}
+
+.mv-card {
+    padding: 40px;
+    text-align: center;
+    border-top: 4px solid var(--accent);
+}
+
+.mv-icon {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    animation: float 4s ease-in-out infinite;
+}
+
+.mv-card h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 2rem;
+    margin-bottom: 15px;
+    background: linear-gradient(135deg, #fff, #94a3b8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.mv-card p {
+    color: #cbd5e1;
+    line-height: 1.7;
+    font-size: 1.05rem;
+}
+
+/* Timeline */
+.timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 0;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    width: 2px; height: 100%;
+    background: linear-gradient(to bottom, #6366f1, #06b6d4, transparent);
+    transform: translateX(-50%);
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 60px;
+    width: 50%;
+}
+
+.timeline-item:nth-child(odd) {
+    left: 0;
+    padding-right: 40px;
+    text-align: right;
+}
+
+.timeline-item:nth-child(even) {
+    left: 50%;
+    padding-left: 40px;
+}
+
+.timeline-dot {
+    position: absolute;
+    top: 20px;
+    width: 20px; height: 20px;
+    background: #0f172a;
+    border: 4px solid #06b6d4;
+    border-radius: 50%;
+    z-index: 1;
+    box-shadow: 0 0 15px rgba(6,182,212,0.6);
+}
+
+.timeline-item:nth-child(odd) .timeline-dot { right: -10px; }
+.timeline-item:nth-child(even) .timeline-dot { left: -10px; }
+
+.timeline-content {
+    padding: 25px;
+    transition: 0.4s;
+}
+
+.timeline-content:hover {
+    transform: translateY(-5px);
+    border-color: rgba(6,182,212,0.4);
+}
+
+.timeline-content h3 {
+    font-size: 2rem;
+    color: #6366f1;
+    font-family: 'Outfit', sans-serif;
+    margin-bottom: 5px;
+}
+
+.timeline-content h4 {
+    color: #fff;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+
+.timeline-content p { color: #94a3b8; line-height: 1.6; }
+
+/* Flip Cards for Team */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.team-card {
+    background-color: transparent;
+    perspective: 1000px;
+    height: 400px;
+}
+
+.team-card-inner {
+    position: relative;
+    width: 100%; height: 100%;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-style: preserve-3d;
+}
+
+.team-card:hover .team-card-inner {
+    transform: rotateY(180deg);
+}
+
+.team-card-front, .team-card-back {
+    position: absolute;
+    width: 100%; height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    text-align: center;
+}
+
+.team-card-front {
+    background: rgba(15,23,42,0.8);
+}
+
+.team-card-back {
+    background: linear-gradient(135deg, rgba(99,102,241,0.2), rgba(6,182,212,0.2));
+    transform: rotateY(180deg);
+    border: 1px solid rgba(99,102,241,0.4);
+}
+
+.team-img {
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background-size: cover;
+    background-position: center;
+    margin-bottom: 20px;
+    border: 3px solid #6366f1;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+
+.team-card-front h3 { color: #fff; font-size: 1.5rem; margin-bottom: 5px; }
+.team-card-front p { color: #94a3b8; }
+
+.team-card-back h3 { color: #fff; font-size: 1.5rem; margin-bottom: 5px; }
+.team-card-back .role { color: #06b6d4; font-weight: 600; margin-bottom: 15px; }
+.team-card-back .bio { color: #e2e8f0; line-height: 1.6; font-size: 0.95rem; }
+
+/* Offices Grid */
+.offices-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.office-card {
+    text-align: center;
+    padding: 40px 30px;
+    transition: 0.3s;
+}
+
+.office-card:hover {
+    transform: translateY(-10px);
+    background: rgba(255,255,255,0.08);
+}
+
+.office-flag {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.office-card h3 { color: #fff; margin-bottom: 10px; }
+.office-card p { color: #94a3b8; line-height: 1.6; }
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .timeline::before { left: 30px; }
+    .timeline-item { width: 100%; left: 0 !important; padding-left: 70px !important; text-align: left !important; }
+    .timeline-item .timeline-dot { left: 20px !important; }
+}

@@ -1,0 +1,332 @@
+/* =============================================
+   PLACENET CONSULTANTS — JOBS PAGE SPECIFIC CSS
+   ============================================= */
+
+/* --- HERO SECTION --- */
+.uni-hero {
+    min-height: 40vh;
+    padding-top: 150px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.uni-hero h1 {
+    font-family: var(--font-head);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    margin-bottom: 1rem;
+    letter-spacing: -1px;
+}
+
+.uni-hero p {
+    color: var(--text-2);
+    font-size: 1.15rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* --- MAIN LAYOUT --- */
+.uni-main-section {
+    padding: 3rem 0 6rem;
+    position: relative;
+    z-index: 5;
+}
+
+.uni-layout {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* --- SIDEBAR --- */
+.uni-sidebar {
+    width: 320px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 100px;
+    padding: 30px;
+    background: rgba(13, 18, 32, 0.45);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: var(--shadow);
+}
+
+.uni-sidebar h3 {
+    font-family: var(--font-head);
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    color: var(--text-1);
+}
+
+.filter-group {
+    margin-bottom: 1.8rem;
+}
+
+.filter-group h4 {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    margin-bottom: 0.8rem;
+    font-weight: 600;
+}
+
+.filter-input {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border);
+    padding: 12px 16px;
+    border-radius: 10px;
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    outline: none;
+    transition: var(--transition);
+}
+
+.filter-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 10px rgba(192, 132, 252, 0.2);
+}
+
+/* Custom Checkbox Styling */
+.custom-checkbox {
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-left: 30px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    color: var(--text-2);
+    user-select: none;
+    transition: var(--transition);
+}
+
+.custom-checkbox:hover {
+    color: var(--text-1);
+}
+
+.custom-checkbox input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0; width: 0;
+}
+
+.checkmark {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    height: 18px;
+    width: 18px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-2);
+    border-radius: 4px;
+    transition: var(--transition);
+}
+
+.custom-checkbox input:checked ~ .checkmark {
+    background-color: var(--accent-2);
+    border-color: var(--accent);
+}
+
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+
+.custom-checkbox input:checked ~ .checkmark:after {
+    display: block;
+}
+
+.custom-checkbox .checkmark:after {
+    left: 5px;
+    top: 2px;
+    width: 5px;
+    height: 9px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+/* --- RESULTS SECTION --- */
+.uni-results {
+    flex: 1;
+}
+
+.results-header {
+    margin-bottom: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.results-header p {
+    color: var(--text-2);
+    font-size: 1rem;
+}
+
+.results-header strong {
+    color: var(--teal);
+}
+
+/* --- JOB CARDS (3D Hover Effect) --- */
+.uni-card-3d {
+    background: rgba(13, 18, 32, 0.35);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 30px;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.uni-card-3d::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-lg);
+    padding: 1px;
+    background: linear-gradient(135deg, var(--accent), var(--teal), var(--accent));
+    background-size: 200% 200%;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0.15;
+    transition: var(--transition);
+}
+
+.uni-card-3d:hover {
+    transform: translateY(-8px) scale(1.01);
+    background: rgba(13, 18, 32, 0.5);
+    border-color: transparent;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4), 0 0 30px rgba(192, 132, 252, 0.2);
+}
+
+.uni-card-3d:hover::after {
+    opacity: 0.8;
+    animation: borderGlowRotation 3s linear infinite;
+}
+
+@keyframes borderGlowRotation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.country-tag {
+    display: inline-block;
+    padding: 4px 12px;
+    background: rgba(192, 132, 252, 0.1);
+    border: 1px solid rgba(192, 132, 252, 0.25);
+    border-radius: 30px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 1.2rem;
+}
+
+.uni-card-body h3 {
+    font-family: var(--font-head);
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text-1);
+}
+
+.uni-card-body .location {
+    color: var(--text-3);
+    font-size: 0.88rem;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+}
+
+/* Stats inside Card */
+.uni-stats {
+    display: flex;
+    gap: 20px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 15px 0;
+    margin-bottom: 1.5rem;
+}
+
+.uni-stats .stat-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.uni-stats .stat-val {
+    font-family: var(--font-head);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-1);
+    word-break: break-word;
+}
+
+.uni-stats .stat-lbl {
+    font-size: 0.75rem;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-top: 3px;
+}
+
+/* Secondary Button Upgrade */
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-2);
+    color: var(--text-1);
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-secondary:hover {
+    background: var(--surface-2);
+    border-color: var(--teal);
+    color: var(--teal);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(45, 212, 191, 0.15);
+}
+
+.mt-4 {
+    margin-top: 1rem;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 1024px) {
+    .uni-layout {
+        flex-direction: column;
+        gap: 30px;
+    }
+    .uni-sidebar {
+        width: 100%;
+        position: static;
+    }
+}
